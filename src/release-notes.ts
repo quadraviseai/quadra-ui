@@ -1,0 +1,107 @@
+export type ReleaseStatus = 'candidate' | 'published' | 'initial';
+
+export type ReleaseNote = {
+  version: string;
+  status: ReleaseStatus;
+  statusLabel: string;
+  heroTitle: string;
+  heroAccent: string;
+  heroDescription: string;
+  title: string;
+  summary: string;
+  highlights: { title: string; description: string; items: string[] }[];
+  installVersion?: string;
+};
+
+/** Detailed release history shown on the public What's New page. */
+export const releaseNotes: ReleaseNote[] = [
+  {
+    version: '0.1.2',
+    status: 'candidate',
+    statusLabel: 'Release candidate · Not published',
+    heroTitle: 'Ready for the realities',
+    heroAccent: 'of product work.',
+    heroDescription: 'Build with more adaptive layouts, richer controls, and confident accessibility defaults.',
+    title: 'More capable components for real product work.',
+    summary: 'This release makes QuadraUI easier to adapt to product layouts, safer to use in forms and data-heavy screens, and clearer to work with using assistive technology.',
+    highlights: [
+      {
+        title: 'New building blocks',
+        description: 'Add common product flows without assembling every interaction from scratch.',
+        items: ['Stack, Grid, Container, and Center for layouts that adapt to their available width.', 'OTPInput for sign-in codes, PasswordInput with an accessible visibility toggle, and async ConfirmDialog.'],
+      },
+      {
+        title: 'A more useful DataTable',
+        description: 'Use the same table for local data or server-backed screens.',
+        items: ['Controlled server pagination and sorting, with loading and sticky-header states.', 'Stable-ID row selection, bulk actions, hideable columns, and CSV export with spreadsheet-formula protection.'],
+      },
+      {
+        title: 'More reliable interactions',
+        description: 'Make keyboard and assistive-technology use more predictable.',
+        items: ['Keyboard navigation for DropdownMenu and DatePicker, plus clearer Field and Tooltip descriptions.', 'Reduced-motion and forced-colors support, RTL-aware placement, and improved responsive behavior.'],
+      },
+      {
+        title: 'More consistent APIs',
+        description: 'Give product teams more control over state and interface language.',
+        items: ['Controlled and uncontrolled state for key selection components.', 'Customizable labels for date, file, table, and command controls; decorative start and end icon slots for Button.'],
+      },
+    ],
+  },
+  {
+    version: '0.1.1',
+    status: 'published',
+    statusLabel: 'Published on npm',
+    heroTitle: 'Easier to find,',
+    heroAccent: 'easier to adopt.',
+    heroDescription: 'Clear package details, setup guidance, and an MIT license make QuadraUI simpler to evaluate and install.',
+    title: 'A clearer, easier-to-find package.',
+    summary: 'This maintenance release made QuadraUI easier to discover, install, and evaluate before adopting it in a product.',
+    highlights: [
+      {
+        title: 'Better package information',
+        description: 'Give teams the details they need before installing.',
+        items: ['Added package keywords, a project homepage, and an issue tracker.', 'Added direct links to the documentation and component reference.'],
+      },
+      {
+        title: 'Clear license and setup guidance',
+        description: 'Make the terms and first steps easy to understand.',
+        items: ['Added the MIT license.', 'Expanded the README with package setup and starter-project guidance.'],
+      },
+    ],
+    installVersion: '0.1.1',
+  },
+  {
+    version: '0.1.0',
+    status: 'initial',
+    statusLabel: 'Initial release',
+    heroTitle: 'A shared starting point',
+    heroAccent: 'for every product.',
+    heroDescription: 'The first release brings reusable React components, design tokens, and a hands-on playground to Quadravise teams.',
+    title: 'The first shared QuadraUI toolkit.',
+    summary: 'The initial release established the React component library, its design tokens, and the interactive documentation playground.',
+    highlights: [
+      {
+        title: 'Core interface components',
+        description: 'A starting set of reusable controls and patterns for Quadravise products.',
+        items: ['Buttons, badges, fields, selection controls, cards, avatars, and tables.', 'Dialogs, drawers, tabs, dropdowns, tooltips, toasts, pagination, and date picking.'],
+      },
+      {
+        title: 'Product-ready flows',
+        description: 'Cover common search, upload, command, and feedback interactions.',
+        items: ['Combobox, MultiSelect, FileUpload, CommandPalette, and ToastProvider.', 'A form validation recipe, plus responsive overlay positioning and mobile previews.'],
+      },
+      {
+        title: 'Shared design foundations',
+        description: 'Give product interfaces a consistent visual starting point.',
+        items: ['CSS design tokens, scoped theming, and an initial dark palette.', 'A documentation site and interactive playground for exploring components.'],
+      },
+    ],
+    installVersion: '0.1.0',
+  },
+];
+
+export const defaultReleaseVersion = releaseNotes[0].version;
+
+export function isReleaseVersion(value: string | undefined): value is string {
+  return releaseNotes.some(release => release.version === value);
+}

@@ -1,0 +1,33 @@
+.q-date-grid.q-date-table {
+  display: table;
+  width: 100%;
+  table-layout: fixed;
+  border-collapse: collapse;
+}
+
+.q-date-table th {
+  height: 30px;
+  padding: 0;
+  color: var(--q-muted);
+  font-size: 10px;
+  font-weight: 600;
+  text-align: center;
+}
+
+.q-date-table td {
+  height: 34px;
+  padding: 0;
+  border: 0;
+  text-align: center;
+}
+
+.q-date-table td[aria-selected="true"] button {
+  background: var(--q-brand);
+  color: var(--q-on-brand);
+}
+
+@media (hover: hover) {
+  .q-date-table td:not([aria-selected="true"]):not([aria-disabled="true"]) button:hover {
+    background: var(--q-brand-soft);
+  }
+}

@@ -1,0 +1,83 @@
+.q-data-table {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.q-data-table-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-block-end: 10px;
+}
+
+.q-data-table-toolbar__actions{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-inline-start:auto}
+.q-data-table-columns{position:relative;color:var(--q-ink);font-size:13px}
+.q-data-table-columns>summary{min-height:36px;display:flex;align-items:center;padding-inline:12px;border:1px solid var(--q-control-border,var(--q-border));border-radius:8px;background:var(--q-surface);cursor:pointer;list-style:none}
+.q-data-table-columns>summary::-webkit-details-marker{display:none}
+.q-data-table-columns>div{position:absolute;inset-block-start:calc(100% + 5px);inset-inline-end:0;z-index:5;display:grid;gap:8px;min-width:max-content;max-width:min(260px,calc(100vw - 32px));padding:12px;border:1px solid var(--q-control-border,var(--q-border));border-radius:10px;background:var(--q-surface);box-shadow:0 12px 30px #0f172a24}
+.q-data-table-columns label{display:flex;align-items:center;gap:8px;overflow-wrap:anywhere}
+
+.q-data-table-bulk {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  color: var(--q-ink);
+  font-size: 13px;
+}
+
+.q-data-table-export {
+  min-height: 36px;
+  padding: 0 12px;
+  border: 1px solid var(--q-control-border, var(--q-border));
+  border-radius: 8px;
+  background: var(--q-surface);
+  color: var(--q-ink);
+  font: inherit;
+  cursor: pointer;
+}
+
+.q-data-table-status {
+  margin-block: 8px;
+  color: var(--q-muted);
+  font-size: 13px;
+}
+
+.q-data-table .q-table-wrap {
+  max-width: 100%;
+  overscroll-behavior: contain;
+}
+
+.q-data-table--sticky .q-table-wrap {
+  max-height: min(65vh, 560px);
+  overflow: auto;
+}
+
+.q-data-table--sticky thead th {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 1;
+  background: var(--q-surface);
+}
+
+.q-data-table-select-column {
+  width: 42px;
+  text-align: center;
+}
+
+.q-data-table input[type="checkbox"] {
+  width: 16px;
+  height: 16px;
+  margin: 0;
+  accent-color: var(--q-brand);
+  vertical-align: middle;
+}
+
+.q-data-table-export:focus-visible,
+.q-data-table-columns summary:focus-visible,
+.q-data-table input[type="checkbox"]:focus-visible {
+  outline: 3px solid var(--q-focus);
+  outline-offset: 3px;
+}

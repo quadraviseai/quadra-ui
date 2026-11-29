@@ -1,0 +1,19 @@
+@media (prefers-reduced-motion: reduce) {
+  .q-switch,
+  .q-switch span,
+  .q-select-chevron,
+  .q-dropdown-chevron {
+    transition-duration: 0s !important;
+    transition-delay: 0s !important;
+  }
+
+  .q-spinner,
+  .q-logo-loader {
+    animation: none !important;
+  }
+
+  .q-logo-loader {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}

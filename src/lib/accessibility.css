@@ -1,0 +1,22 @@
+.q-sr-only {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  padding: 0 !important;
+  margin: -1px !important;
+  overflow: hidden !important;
+  clip: rect(0, 0, 0, 0) !important;
+  clip-path: inset(50%) !important;
+  white-space: nowrap !important;
+  border: 0 !important;
+}
+
+@media (forced-colors: active) {
+  :focus-visible { outline: 2px solid Highlight !important; outline-offset: 3px; }
+  :is(.q-button, .q-input, .q-select-trigger, .q-date-trigger, .q-dropdown-trigger, .q-data-table-columns > summary, .q-data-table-export) { border: 1px solid ButtonText; }
+  :is(.q-button--primary, .q-button--secondary, .q-button--outline, .q-button--ghost, .q-button--danger) { background: ButtonFace; color: ButtonText; }
+  :is(.q-input[aria-invalid=true], .q-select-trigger[aria-invalid=true], .q-combobox-input[aria-invalid=true], .q-upload__dropzone--error) { border-color: Mark; }
+  :is(.q-date-grid button[aria-pressed=true], .q-tabs-list button[aria-selected=true]) { outline: 1px solid Highlight; outline-offset: -2px; }
+  :is(.q-badge, .q-alert, .q-card, .q-dialog, .q-date-popover, .q-dropdown-content, .q-toast, .q-command) { border: 1px solid CanvasText; }
+  .q-logo-loader { animation: none !important; opacity: 1; }
+}

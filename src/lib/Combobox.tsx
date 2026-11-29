@@ -1,14 +1,16 @@
 import { useEffect, useId, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type KeyboardEvent } from 'react';
 import { createPortal } from 'react-dom';
 import { autoUpdate, flip, offset, shift, size, useFloating } from '@floating-ui/react-dom';
+import { useControllableState } from './useControllableState';
 import './combobox.css';
 
 export type ComboboxOption = { value: string; label: string; disabled?: boolean; description?: string };
 export type ComboboxProps = {
   label: string;
   options: ComboboxOption[];
-  value: string;
-  onValueChange: (value: string) => void;
+  value?: string;
+  defaultValue?: string;
+  onValueChange?: (value: string) => void;
   name?: string;
   placeholder?: string;
   disabled?: boolean;
@@ -19,7 +21,8 @@ export type ComboboxProps = {
 };
 
 /** A controlled, single-select searchable field. Use an empty value for no selection. */
-export function Combobox({ label, options, value, onValueChange, name, placeholder = 'Search options', disabled = false, required = false, hint, error, emptyMessage = 'No results found.' }: ComboboxProps) {
+export function Combobox({ label, options, value: controlledValue, defaultValue = '', onValueChange, name, placeholder = 'Search options', disabled = false, required = false, hint, error, emptyMessage = 'No results found.' }: ComboboxProps) {
+  const [value, setValue] = useControllableState(controlledValue, defaultValue, onValueChange);
   const baseId = useId();
   const listId = `${baseId}-list`;
   const selected = options.find(option => option.value === value);
@@ -52,7 +55,7 @@ export function Combobox({ label, options, value, onValueChange, name, placehold
   const portalTarget = reference?.closest('dialog[open]') ?? (typeof document === 'undefined' ? null : document.body);
   const theme = reference?.closest('[data-q-theme]')?.getAttribute('data-q-theme') ?? undefined;
   const close = () => { setOpen(false); setEditing(false); setQuery(''); setActive(null); };
-  const choose = (option: ComboboxOption) => { if (option.disabled) return; onValueChange(option.value); close(); inputRef.current?.focus(); };
+  const choose = (option: ComboboxOption) => { if (option.disabled) return; setValue(option.value); close(); inputRef.current?.focus(); };
   useEffect(() => {
     if (!open) return;
     const outside = (event: PointerEvent) => { const node = event.target as Node; if (!inputRef.current?.contains(node) && !(refs.floating.current as Element | null)?.contains(node)) close(); };

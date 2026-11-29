@@ -26,7 +26,7 @@ try:
         assert input.evaluate("(node) => getComputedStyle(node.nextElementSibling).outlineStyle !== 'none'"), 'Focused file picker has no visible focus'
         input.set_input_files([{'name':'notes.txt','mimeType':'text/plain','buffer':b'hello'}])
         assert page.get_by_test_id('state').inner_text() == 'notes.txt'
-        assert page.locator('.q-upload__status').inner_text() == '1 file selected.'
+        assert page.locator('.q-upload__status').inner_text() == '1 attachment(s) ready'
         assert page.locator('form').evaluate("form => new FormData(form).get('attachments').name") == 'notes.txt'
         page.get_by_role('button', name='Clear selection').click()
         assert page.get_by_test_id('state').inner_text() == ''
