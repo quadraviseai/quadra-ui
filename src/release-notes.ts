@@ -17,12 +17,13 @@ export type ReleaseNote = {
 export const releaseNotes: ReleaseNote[] = [
   {
     version: '0.1.2',
-    status: 'candidate',
-    statusLabel: 'Release candidate · Not published',
+    status: 'published',
+    statusLabel: 'Published on npm',
     heroTitle: 'Ready for the realities',
     heroAccent: 'of product work.',
     heroDescription: 'Build with more adaptive layouts, richer controls, and confident accessibility defaults.',
     title: 'More capable components for real product work.',
+    installVersion: '0.1.2',
     summary: 'This release makes QuadraUI easier to adapt to product layouts, safer to use in forms and data-heavy screens, and clearer to work with using assistive technology.',
     highlights: [
       {

@@ -31,9 +31,10 @@ try:
             page.goto(f'{BASE}/#releases', wait_until='networkidle')
             assert page.get_by_role('heading', name='Ready for the realities of product work.').is_visible()
             assert page.get_by_role('heading', name='Version 0.1.2').is_visible()
-            assert page.locator('.release-page__status--candidate').is_visible()
+            assert page.locator('.release-page__status--published').is_visible()
             assert page.get_by_text('Latest on npm').is_visible()
-            assert page.get_by_text('The latest installable version is 0.1.1.', exact=False).is_visible()
+            assert page.locator('.release-page__latest').get_by_text('Version 0.1.2').is_visible()
+            assert page.get_by_text('npm install @quadravise/quadraui@0.1.2').is_visible()
 
             page.get_by_role('link', name='v0.1.1 Published on npm').click()
             assert page.url.endswith('#releases/0.1.1')
@@ -55,7 +56,7 @@ try:
                 page.screenshot(path=str(ROOT / 'artifacts' / 'release-notes-preview.png'), full_page=True)
             page.close()
         browser.close()
-    print('Release notes passed: version selection, direct links, accurate candidate/published states, install command, and 320/768/1280px widths.')
+    print('Release notes passed: version selection, direct links, published states, install command, and 320/768/1280px widths.')
 finally:
     server.terminate()
     try:
