@@ -1,6 +1,6 @@
 {
   "name": "@quadravise/quadraui",
-  "version": "0.1.2",
+  "version": "0.2.0",
   "description": "Responsive React components and design tokens for Quadravise products.",
   "license": "MIT",
   "keywords": [
@@ -49,7 +49,11 @@
       "types": "./dist-lib/index.d.ts",
       "import": "./dist-lib/index.js"
     },
-    "./styles.css": "./dist-lib/index.css"
+    "./styles.css": "./dist-lib/index.css",
+    "./icons": {
+      "types": "./dist-lib/icons.d.ts",
+      "import": "./dist-lib/icons.js"
+    }
   },
   "files": [
     "dist-lib",

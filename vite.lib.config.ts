@@ -1,2 +1,2 @@
 import { defineConfig } from 'vite';
-export default defineConfig({ build: { outDir: 'dist-lib', lib: { entry: 'src/lib/index.tsx', formats: ['es'], fileName: 'index' }, rollupOptions: { external: ['react', 'react/jsx-runtime', 'react-dom', 'lucide-react', '@radix-ui/react-select', '@floating-ui/react-dom'], output: { banner: '"use client";' } } } });
+export default defineConfig({ build: { outDir: 'dist-lib', lib: { entry: { index: 'src/lib/index.tsx', icons: 'src/lib/icons.tsx' }, formats: ['es'], fileName: (_format, entryName) => `${entryName}.js`, cssFileName: 'index' }, rollupOptions: { external: ['react', 'react/jsx-runtime', 'react-dom', 'lucide-react', '@radix-ui/react-select', '@floating-ui/react-dom'], output: { banner: '"use client";' } } } });

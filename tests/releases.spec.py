@@ -29,11 +29,19 @@ try:
             errors = []
             page.on('pageerror', lambda error: errors.append(str(error)))
             page.goto(f'{BASE}/#releases', wait_until='networkidle')
-            assert page.get_by_role('heading', name='Ready for the realities of product work.').is_visible()
-            assert page.get_by_role('heading', name='Version 0.1.2').is_visible()
-            assert page.locator('.release-page__status--published').is_visible()
+            assert page.get_by_role('heading', name='A fuller visual language for every product.').is_visible()
+            assert page.get_by_role('heading', name='Version 0.2.0').is_visible()
+            assert page.locator('.release-page__status--candidate').is_visible()
+            assert page.get_by_text('This version is prepared, but not published.').is_visible()
             assert page.get_by_text('Latest on npm').is_visible()
             assert page.locator('.release-page__latest').get_by_text('Version 0.1.2').is_visible()
+            assert not page.get_by_text('npm install @quadravise/quadraui@0.2.0').count()
+
+            page.get_by_role('link', name='v0.1.2 Published on npm').click()
+            assert page.url.endswith('#releases/0.1.2')
+            assert page.get_by_role('heading', name='Version 0.1.2').is_visible()
+            assert page.get_by_role('heading', name='Ready for the realities of product work.').is_visible()
+            assert page.locator('.release-page__status--published').is_visible()
             assert page.get_by_text('npm install @quadravise/quadraui@0.1.2').is_visible()
 
             page.get_by_role('link', name='v0.1.1 Published on npm').click()
@@ -47,8 +55,8 @@ try:
             assert page.get_by_role('heading', name='Version 0.1.0').is_visible()
             assert page.get_by_role('heading', name='A shared starting point for every product.').is_visible()
 
-            page.goto(f'{BASE}/#releases/0.1.2', wait_until='networkidle')
-            assert page.get_by_role('heading', name='Version 0.1.2').is_visible()
+            page.goto(f'{BASE}/#releases/0.2.0', wait_until='networkidle')
+            assert page.get_by_role('heading', name='Version 0.2.0').is_visible()
             overflow = page.evaluate('''() => [...document.querySelectorAll("body *")].filter(el => { const r = el.getBoundingClientRect(); return r.right > innerWidth + 1 && getComputedStyle(el).position !== "fixed"; }).map(el => `${el.tagName}.${el.className} right=${Math.round(el.getBoundingClientRect().right)} width=${Math.round(el.getBoundingClientRect().width)}`).slice(0, 8)''')
             assert page.evaluate('document.documentElement.scrollWidth <= window.innerWidth'), f'Horizontal overflow at {width}px: {overflow}'
             assert not errors, errors

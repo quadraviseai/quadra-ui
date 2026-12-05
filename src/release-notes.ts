@@ -16,6 +16,33 @@ export type ReleaseNote = {
 /** Detailed release history shown on the public What's New page. */
 export const releaseNotes: ReleaseNote[] = [
   {
+    version: '0.2.0',
+    status: 'candidate',
+    statusLabel: 'Ready to publish',
+    heroTitle: 'A fuller visual language',
+    heroAccent: 'for every product.',
+    heroDescription: 'Explore a complete set of QuadraUI icons, now ready to install and use in your product.',
+    title: 'A dedicated icon library for product teams.',
+    summary: 'This release adds 112 accessible, consistent SVG icons to the QuadraUI package, with a dedicated import path and a searchable reference gallery.',
+    highlights: [
+      {
+        title: '112 ready-to-use icons',
+        description: 'Cover the common actions, navigation, product concepts, and status states in modern interfaces.',
+        items: ['Import named React icon components from @quadravise/quadraui/icons.', 'Use QuadraIcon for typed, data-driven icon selection.'],
+      },
+      {
+        title: 'Icons easy to explore',
+        description: 'Find the right icon and copy an accessible usage example from the QuadraUI reference.',
+        items: ['Search and browse icons by category with adjustable preview sizes.', 'Open the icon gallery from the home page, Docs, Playground, or global navigation.'],
+      },
+      {
+        title: 'Consistent by default',
+        description: 'Keep icons aligned with your product styles and accessibility needs.',
+        items: ['Icons inherit currentColor and support SVG props, sizing, stroke width, and refs.', 'Icons are decorative by default and support accessible names when they convey meaning.'],
+      },
+    ],
+  },
+  {
     version: '0.1.2',
     status: 'published',
     statusLabel: 'Published on npm',

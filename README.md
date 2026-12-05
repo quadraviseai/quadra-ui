@@ -8,6 +8,7 @@ QuadraUI is available under the [MIT License](LICENSE).
 
 - [Live documentation](https://ui.quadravise.com/#docs) - installation, foundations, and component overview.
 - [What’s new](https://ui.quadravise.com/#releases) - plain-language release notes, version status, and install guidance for each published version.
+- [Icon reference](https://ui.quadravise.com/#icons) - browse the icon set, adjust preview size, search by name, and copy accessible usage examples.
 - [Interactive component playground](https://ui.quadravise.com/#playground) - explore component previews and usage snippets.
 - [Component API reference](docs/components.md) - props, behavior, accessibility notes, and theme tokens.
 - [Form validation](docs/forms.md), [overlay and interaction patterns](docs/patterns.md), [Combobox](docs/combobox.md), and [MultiSelect](docs/multiselect.md).
@@ -42,6 +43,8 @@ import '@quadravise/quadraui/styles.css';
 ```
 
 See the [component API reference](docs/components.md) for the complete export list and usage details. Components accept native props where appropriate. `Switch` is controlled through `checked` and `onChange`. `Field` supplies the input ID and associates its hint or error with the control.
+
+Import the icon set separately from `@quadravise/quadraui/icons`; see [icon usage](docs/icons.md).
 
 The `--q-*` CSS custom properties in the packaged stylesheet provide the starting theme. Override them on a parent element to adapt the visual system for a product. The showcase uses Lucide icons and Google Fonts; the library itself does not require either.
 

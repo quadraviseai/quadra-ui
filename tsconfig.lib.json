@@ -9,6 +9,7 @@
   },
   "include": [
     "src/lib/index.tsx",
+    "src/lib/icons.tsx",
     "src/vite-env.d.ts"
   ]
 }
