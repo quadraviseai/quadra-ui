@@ -17,12 +17,13 @@ export type ReleaseNote = {
 export const releaseNotes: ReleaseNote[] = [
   {
     version: '0.2.0',
-    status: 'candidate',
-    statusLabel: 'Ready to publish',
+    status: 'published',
+    statusLabel: 'Published on npm',
     heroTitle: 'A fuller visual language',
     heroAccent: 'for every product.',
     heroDescription: 'Explore a complete set of QuadraUI icons, now ready to install and use in your product.',
     title: 'A dedicated icon library for product teams.',
+    installVersion: '0.2.0',
     summary: 'This release adds 112 accessible, consistent SVG icons to the QuadraUI package, with a dedicated import path and a searchable reference gallery.',
     highlights: [
       {

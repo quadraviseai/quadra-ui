@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.2.0 (release candidate)
+## 0.2.0
 
 - Added 112 named React SVG icons in the `@quadravise/quadraui/icons` entry point, with `currentColor`, accessible defaults, and typed dynamic icon selection.
 - Added a searchable icon gallery with categories, adjustable previews, and copy-ready examples; linked it from Home, Docs, Playground, and global navigation.
