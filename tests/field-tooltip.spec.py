@@ -43,6 +43,18 @@ try:
         assert page.locator('#work-email-description').inner_text() == 'Enter your company email.'
         assert page.locator('label[for="work-email"]').inner_text() == 'Work email'
 
+        invalid_focus = field.evaluate('(el) => { el.focus(); const style = getComputedStyle(el); return { outline: style.outlineStyle, shadow: style.boxShadow, border: style.borderColor }; }')
+        assert invalid_focus['outline'] == 'none', f'Invalid input should not use a harsh outline: {invalid_focus}'
+        assert '194, 65, 12' not in invalid_focus['shadow'], 'Invalid input focus halo should use the error color'
+        assert invalid_focus['shadow'] != 'none', 'Invalid input still needs a visible focus indicator'
+        assert invalid_focus['border'] == 'rgb(184, 63, 63)', f'Focus must preserve the invalid border: {invalid_focus}'
+
+        valid_field = page.get_by_role('textbox', name='Project name')
+        valid_focus = valid_field.evaluate('(el) => { el.focus(); const style = getComputedStyle(el); return { outline: style.outlineStyle, shadow: style.boxShadow, border: style.borderColor }; }')
+        assert valid_focus['outline'] == 'none', f'Input should use the softer focus treatment: {valid_focus}'
+        assert valid_focus['shadow'] != 'none' and '194, 65, 12' in valid_focus['shadow'], f'Input focus halo should use the QuadraUI accent: {valid_focus}'
+        assert valid_focus['border'] == 'rgb(194, 65, 12)', f'Input focus border should use the QuadraUI accent: {valid_focus}'
+
         tooltip_button = page.get_by_role('button', name='Help action', description='Opens the project help panel.')
         description_id = tooltip_button.get_attribute('aria-describedby').split()[0]
         assert page.locator(f'#{description_id}').inner_text() == 'Opens the project help panel.'

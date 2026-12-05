@@ -8,6 +8,7 @@ function Fixture() {
     <Field label="Work email" hint="Enter your company email.">
       <Input id="work-email" aria-describedby="external-note" aria-invalid />
     </Field>
+    <Input aria-label="Project name" id="project-name" placeholder="Project name" />
     <Tooltip label="Opens the project help panel.">
       <button type="button">Help action</button>
     </Tooltip>

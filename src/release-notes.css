@@ -60,7 +60,7 @@
 .release-page__footer code{overflow-wrap:anywhere;color:#334155;font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:10px}
 .release-page__footer p{margin:0;color:#64748b;font-size:10px}
 .release-page__footer button{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:36px;padding:0 11px;border:1px solid #fed7aa;border-radius:8px;background:#fff;color:#9a3412;font-size:10px;font-weight:700;white-space:nowrap}
-.release-page :is(a,button):focus-visible{outline:3px solid #0ea5e9;outline-offset:3px}
+.release-page :is(a,button):focus-visible{outline:2px solid #c2410c;outline-offset:3px}
 @media(hover:hover){.release-page__versions>a:hover{border-color:#e2e8f0;background:#f8fafc}.release-page__footer button:hover{background:#fff7ed}}
 @media(max-width:900px){.release-page__layout{grid-template-columns:205px minmax(0,1fr);gap:22px}.release-page__article{padding-inline:22px}.release-page__footer{margin-inline:-22px;padding-inline:22px}}
 @media(max-width:700px){.release-page__layout{grid-template-columns:minmax(0,1fr);gap:18px}.release-page__rail{position:static}.release-page__rail-label{padding-inline:3px}.release-page__versions{display:flex;overflow-x:auto;padding:2px 1px 7px;scrollbar-width:thin}.release-page__versions>a{flex:none;min-width:132px;max-width:180px}.release-page__latest{grid-template-columns:30px auto auto;align-items:center;justify-items:start;column-gap:9px;margin:6px 0 0;padding:10px 12px}.release-page__latest-icon{grid-row:span 2;margin:0}.release-page__latest>strong{align-self:end}.release-page__latest>span:not(.release-page__latest-icon){align-self:end}.release-page__latest p{grid-column:2 / -1;align-self:start}}

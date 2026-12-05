@@ -12,7 +12,7 @@
 }
 
 @media (forced-colors: active) {
-  :focus-visible { outline: 2px solid Highlight !important; outline-offset: 3px; }
+  :focus-visible { outline: 2px solid Highlight !important; outline-offset: 3px; box-shadow: none !important; }
   :is(.q-button, .q-input, .q-select-trigger, .q-date-trigger, .q-dropdown-trigger, .q-data-table-columns > summary, .q-data-table-export) { border: 1px solid ButtonText; }
   :is(.q-button--primary, .q-button--secondary, .q-button--outline, .q-button--ghost, .q-button--danger) { background: ButtonFace; color: ButtonText; }
   :is(.q-input[aria-invalid=true], .q-select-trigger[aria-invalid=true], .q-combobox-input[aria-invalid=true], .q-upload__dropzone--error) { border-color: Mark; }

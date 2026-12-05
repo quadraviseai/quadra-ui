@@ -1,6 +1,6 @@
 {
   "name": "@quadravise/quadraui",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "Responsive React components and design tokens for Quadravise products.",
   "license": "MIT",
   "keywords": [
@@ -17,11 +17,14 @@
     "design-tokens"
   ],
   "type": "module",
-  "sideEffects": ["**/*.css"],
+  "sideEffects": [
+    "**/*.css"
+  ],
   "scripts": {
     "dev": "vite --configLoader runner --host 0.0.0.0",
     "build": "tsc -b && vite build --configLoader runner && vite build --configLoader runner --config vite.lib.config.ts && tsc -p tsconfig.lib.json",
-    "typecheck": "tsc -b --pretty false"
+    "typecheck": "tsc -b --pretty false",
+    "prepack": "npm run build"
   },
   "peerDependencies": {
     "react": "^18.0.0 || ^19.0.0",
@@ -68,5 +71,8 @@
   "homepage": "https://ui.quadravise.com/#docs",
   "bugs": {
     "url": "https://github.com/quadraviseai/quadra-ui/issues"
+  },
+  "publishConfig": {
+    "access": "public"
   }
 }

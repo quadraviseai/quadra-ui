@@ -29,11 +29,18 @@ try:
             errors = []
             page.on('pageerror', lambda error: errors.append(str(error)))
             page.goto(f'{BASE}/#releases', wait_until='networkidle')
+            assert page.get_by_role('heading', name='A calmer focus, still easy to find.').is_visible()
+            assert page.get_by_role('heading', name='Version 0.2.1').is_visible()
+            assert page.locator('.release-page__status--published').is_visible()
+            assert page.get_by_text('Latest on npm').is_visible()
+            assert page.locator('.release-page__latest').get_by_text('Version 0.2.1').is_visible()
+            assert page.get_by_text('npm install @quadravise/quadraui@0.2.1').is_visible()
+
+            page.get_by_role('link', name='v0.2.0 Published on npm').click()
+            assert page.url.endswith('#releases/0.2.0')
             assert page.get_by_role('heading', name='A fuller visual language for every product.').is_visible()
             assert page.get_by_role('heading', name='Version 0.2.0').is_visible()
             assert page.locator('.release-page__status--published').is_visible()
-            assert page.get_by_text('Latest on npm').is_visible()
-            assert page.locator('.release-page__latest').get_by_text('Version 0.2.0').is_visible()
             assert page.get_by_text('npm install @quadravise/quadraui@0.2.0').is_visible()
 
             page.get_by_role('link', name='v0.1.2 Published on npm').click()

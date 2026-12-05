@@ -16,6 +16,29 @@ export type ReleaseNote = {
 /** Detailed release history shown on the public What's New page. */
 export const releaseNotes: ReleaseNote[] = [
   {
+    version: '0.2.1',
+    status: 'published',
+    statusLabel: 'Published on npm',
+    heroTitle: 'A calmer focus,',
+    heroAccent: 'still easy to find.',
+    heroDescription: 'Keyboard focus stays clear across QuadraUI controls, with a softer visual treatment that fits the design system.',
+    title: 'Clear keyboard focus with a lighter touch.',
+    installVersion: '0.2.1',
+    summary: 'This patch release refines active and keyboard focus states throughout the component library. It replaces heavy outlines with softer, token-based focus halos while preserving invalid-field cues and forced-colors support.',
+    highlights: [
+      {
+        title: 'Softer focus states',
+        description: 'Keep keyboard navigation easy to follow without a harsh ring around every control.',
+        items: ['Inputs, text areas, comboboxes, OTP fields, and multi-select use a subtle theme-aware halo.', 'Select, file upload, and command palette focus styling now follows the same visual language.'],
+      },
+      {
+        title: 'Clear error and accessibility cues',
+        description: 'Visual refinement does not hide important state or reduce keyboard access.',
+        items: ['Invalid fields retain their error border and receive a matching focus halo.', 'Forced-colors mode keeps a high-contrast system focus indicator.'],
+      },
+    ],
+  },
+  {
     version: '0.2.0',
     status: 'published',
     statusLabel: 'Published on npm',

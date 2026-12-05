@@ -78,6 +78,6 @@
 .q-data-table-export:focus-visible,
 .q-data-table-columns summary:focus-visible,
 .q-data-table input[type="checkbox"]:focus-visible {
-  outline: 3px solid var(--q-focus);
-  outline-offset: 3px;
+  outline: 2px solid var(--q-focus);
+  outline-offset: 2px;
 }

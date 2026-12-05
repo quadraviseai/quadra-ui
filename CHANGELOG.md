@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.2.1 (2026-12-05)
+
+- Refined keyboard focus styling across form controls, selection controls, overlays, and site navigation. Focus remains visible while using softer QuadraUI accent halos instead of heavy outlines.
+- Preserved clear error styling for invalid fields and focus indicators in forced-colors mode.
+
 ## 0.2.0
 
 - Added 112 named React SVG icons in the `@quadravise/quadraui/icons` entry point, with `currentColor`, accessible defaults, and typed dynamic icon selection.
